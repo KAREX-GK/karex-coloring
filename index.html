@@ -4,8 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f4ef">
+  <meta name="description" content="Раскрась мастерскую КАРЕКС, сотрудника сервиса и инструменты. Два рисунка, палитра и сохранение результата.">
   <title>Мастерская КАРЕКС — раскраска</title>
-  <script async src="https://plair.pro/sdk.js"></script>
+  <script src="https://plair.pro/sdk.js?v=2"></script>
   <style>
 :root{font-family:Inter,Segoe UI,Arial,sans-serif;color:#18312f;background:#f5f4ef;font-synthesis:none;--ink:#18312f;--muted:#657570;--accent:#087e71;--line:#dce3dc;--paper:#fff}
 *{box-sizing:border-box}body{margin:0;min-width:300px}button{font:inherit;cursor:pointer;color:inherit}button:focus-visible,[role=button]:focus-visible{outline:3px solid #078779;outline-offset:3px}button:disabled{cursor:default;opacity:.42}
@@ -297,6 +298,7 @@ main{max-width:1168px;margin:auto;padding:28px 24px 22px}.intro{display:flex;ali
     if (!score) return;
     const sdk = typeof window !== 'undefined' ? window.PLAIR : null;
     if (sdk && typeof sdk.score === 'function') sdk.score(score);
+    byId('complete').disabled = true;
     byId('result').textContent = `Рисунок завершён! Раскрашено ${score}% областей.`;
     byId('result').hidden = false;
   });
