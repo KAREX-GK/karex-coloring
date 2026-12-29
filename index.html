@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f4ef">
   <title>Мастерская КАРЕКС — раскраска</title>
+  <script async src="https://plair.pro/sdk.js"></script>
   <style>
 :root{font-family:Inter,Segoe UI,Arial,sans-serif;color:#18312f;background:#f5f4ef;font-synthesis:none;--ink:#18312f;--muted:#657570;--accent:#087e71;--line:#dce3dc;--paper:#fff}
 *{box-sizing:border-box}body{margin:0;min-width:300px}button{font:inherit;cursor:pointer;color:inherit}button:focus-visible,[role=button]:focus-visible{outline:3px solid #078779;outline-offset:3px}button:disabled{cursor:default;opacity:.42}
@@ -16,6 +17,7 @@ main{max-width:1168px;margin:auto;padding:28px 24px 22px}.intro{display:flex;ali
 @media(max-width:600px){.topbar{height:55px;padding:0 15px;gap:10px}.top-label,.top-divider{display:none}main{padding:18px 10px}.intro{align-items:flex-start;flex-direction:column;gap:12px;margin-bottom:13px}.progress{width:100%;text-align:left;min-width:0}.track{margin-top:4px}.canvas-head,.canvas-foot{padding:9px 10px}.canvas-tag{display:none}.paper{padding:2px}#drawing{max-height:none}.controls{padding:13px 12px;gap:14px}.palette{gap:7px}.swatch{width:31px;height:31px}.canvas-foot{font-size:11px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .controls{margin:0 0 16px}.workspace{margin-top:0}.zoom{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px;font-weight:700}.zoom button{width:29px;height:29px;border:1px solid var(--line);background:#f8faf7;border-radius:8px;font-size:18px;line-height:1}.paper{display:block;overflow:auto}#drawing{margin:0 auto}.paper.zoomed #drawing{width:var(--zoom-width);max-height:none;min-width:var(--zoom-width)}
+.action.finish{background:#087e71;color:white;border-color:#087e71}.result{margin:0 0 14px;padding:11px 15px;border:1px solid #b9dbcd;border-radius:10px;background:#e8f3ed;color:#225b49;font-weight:700;font-size:14px}.result[hidden]{display:none}
 @media(max-width:600px){.canvas-head{flex-wrap:wrap}.controls{margin-bottom:10px}.zoom{gap:5px}.zoom button{width:25px;height:25px}.scene{padding:7px 8px}}
 
 </style>
@@ -35,9 +37,10 @@ main{max-width:1168px;margin:auto;padding:28px 24px 22px}.intro{display:flex;ali
     </section>
     <section class="controls" aria-label="Инструменты раскраски">
       <div class="palette-block"><div class="control-title">Палитра <span id="color-name">Бирюзовый</span></div><div id="palette" class="palette"></div></div>
-      <div class="actions"><button id="undo" class="action" disabled><span aria-hidden="true">↶</span> Назад</button><button id="redo" class="action" disabled><span aria-hidden="true">↷</span> Вперёд</button><button id="save" class="action">Скачать SVG</button><button id="reset" class="action reset">Очистить</button></div>
+      <div class="actions"><button id="undo" class="action" disabled><span aria-hidden="true">↶</span> Назад</button><button id="redo" class="action" disabled><span aria-hidden="true">↷</span> Вперёд</button><button id="save" class="action">Скачать SVG</button><button id="reset" class="action reset">Очистить</button><button id="complete" class="action finish" disabled>Готово</button></div>
     </section>
     <div id="confirm-reset" class="confirm" hidden><span>Очистить текущий рисунок?</span><button id="reset-yes">Да, очистить</button><button id="reset-no">Отмена</button></div>
+    <p id="result" class="result" role="status" hidden></p>
     <section class="workspace" aria-label="Раскраска">
       <div class="canvas-head"><div class="scene-tabs" aria-label="Выбор рисунка"><button class="scene active" data-scene="workshop" aria-pressed="true">Мастерская</button><button class="scene" data-scene="tools" aria-pressed="false">Инструменты</button></div><div class="zoom" aria-label="Масштаб"><button id="zoom-out" aria-label="Уменьшить">−</button><span id="zoom-level">100%</span><button id="zoom-in" aria-label="Увеличить">+</button></div></div>
       <div class="paper" id="paper"><svg id="drawing" viewBox="0 0 960 560" role="group" aria-label="Рисунок для раскрашивания"></svg></div>
@@ -238,6 +241,8 @@ main{max-width:1168px;margin:auto;padding:28px 24px 22px}.intro{display:flex;ali
     byId('undo').disabled = !state().undo.length;
     byId('redo').disabled = !state().redo.length;
     byId('reset').disabled = !filled;
+    byId('complete').disabled = !filled;
+    byId('result').hidden = true;
     byId('hint').textContent = pct === 100 ? 'Рисунок готов! Можно изменить любой цвет.' : 'Нажми на область, чтобы её раскрасить';
   }
   function applyFills() {
@@ -286,6 +291,15 @@ main{max-width:1168px;margin:auto;padding:28px 24px 22px}.intro{display:flex;ali
     s.undo.push({ ...s.fills }); s.fills = s.redo.pop(); byId('confirm-reset').hidden = true; applyFills();
   }
   byId('undo').addEventListener('click', undo); byId('redo').addEventListener('click', redo);
+  byId('complete').addEventListener('click', () => {
+    const total = drawing.querySelectorAll('.region').length;
+    const score = Math.round(100 * Object.keys(state().fills).length / total);
+    if (!score) return;
+    const sdk = typeof window !== 'undefined' ? window.PLAIR : null;
+    if (sdk && typeof sdk.score === 'function') sdk.score(score);
+    byId('result').textContent = `Рисунок завершён! Раскрашено ${score}% областей.`;
+    byId('result').hidden = false;
+  });
   let zoom = 0;
   function setZoom(level) {
     zoom = Math.max(0, Math.min(2, level));
