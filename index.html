@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ef">
+  <title>Мастерская КАРЕКС — раскраска</title>
+  <style>
+:root{font-family:Inter,Segoe UI,Arial,sans-serif;color:#18312f;background:#f5f4ef;font-synthesis:none;--ink:#18312f;--muted:#657570;--accent:#087e71;--line:#dce3dc;--paper:#fff}
+*{box-sizing:border-box}body{margin:0;min-width:300px}button{font:inherit;cursor:pointer;color:inherit}button:focus-visible,[role=button]:focus-visible{outline:3px solid #078779;outline-offset:3px}button:disabled{cursor:default;opacity:.42}
+.topbar{height:66px;display:flex;align-items:center;gap:17px;padding:0 max(24px,calc((100% - 1120px)/2));background:#fff;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:9px;font-size:20px;font-weight:850;letter-spacing:.035em}.brand-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#087e71;color:#fff;font-weight:900;font-size:24px;line-height:1}.top-divider{height:25px;width:1px;background:var(--line)}.top-label{font-size:14px;color:var(--muted);font-weight:600}.demo-badge{margin-left:auto;display:flex;align-items:center;gap:7px;padding:6px 11px;border-radius:30px;background:#e8f3ed;color:#376553;font-size:12px;font-weight:700}.demo-badge span{width:7px;height:7px;border-radius:50%;background:#3a9d73}
+main{max-width:1168px;margin:auto;padding:28px 24px 22px}.intro{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:20px}.eyebrow{margin:0 0 6px;font-size:11px;letter-spacing:.15em;font-weight:800;color:#087e71}h1{font-size:clamp(29px,4vw,48px);line-height:1.06;letter-spacing:-.045em;margin:0;font-weight:800}.subtitle{margin:8px 0 0;color:var(--muted);font-size:16px}.progress{min-width:154px;text-align:right;font-size:13px;font-weight:700;color:#41635a;padding-bottom:3px}.track{height:7px;background:#dfe6df;border-radius:10px;margin-top:8px;overflow:hidden}#progress-bar{width:0;height:100%;background:#138779;border-radius:10px;transition:width .18s ease}
+.workspace,.controls{background:white;border:1px solid var(--line);border-radius:18px;box-shadow:0 3px 14px #203c3010;overflow:hidden}.canvas-head,.canvas-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 18px}.canvas-head{border-bottom:1px solid #e5e9e3}.scene-tabs{display:flex;gap:5px;padding:3px;background:#edf1ec;border-radius:10px}.scene{border:0;background:transparent;padding:7px 13px;border-radius:8px;font-size:13px;font-weight:650;color:#53645e}.scene.active{background:#fff;color:#126c60;box-shadow:0 1px 4px #173c3020}.canvas-tag,.canvas-foot{font-size:12px;color:var(--muted);font-weight:600}.canvas-foot{border-top:1px solid #e5e9e3;min-height:40px}.paper{background:#fff;display:flex;justify-content:center;padding:5px 12px}#drawing{display:block;width:100%;max-height:59vh;aspect-ratio:960/560;touch-action:manipulation;user-select:none;--stroke:#304642}#drawing .region{cursor:crosshair;stroke:var(--stroke);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round;fill:#fff;transition:fill .12s}#drawing .region:hover,#drawing .region:focus-visible{stroke:#078779;stroke-width:3.5;outline:none}#drawing .detail{fill:none;stroke:var(--stroke);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}#drawing .label{fill:var(--stroke);font-family:Arial,sans-serif;font-weight:800;pointer-events:none;letter-spacing:.05em}
+.controls{margin-top:16px;padding:16px 18px;display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}.control-title{font-size:15px;font-weight:750;margin-bottom:10px}.control-title span{font-weight:500;color:var(--muted);font-size:13px;margin-left:7px}.palette{display:flex;gap:8px;flex-wrap:wrap}.swatch{height:34px;width:34px;border-radius:50%;border:1px solid #18312f24;background:var(--color);position:relative}.swatch.selected{outline:2px solid #18312f;outline-offset:2px}.swatch.selected:after{content:'✓';position:absolute;inset:0;display:grid;place-items:center;font-size:17px;font-weight:800;color:var(--check,#fff);text-shadow:0 1px 2px #0003}.actions{display:flex;gap:7px;flex-wrap:wrap}.action,.confirm button{border:1px solid var(--line);background:#f8faf7;border-radius:9px;padding:9px 11px;font-size:13px;font-weight:650}.action span{font-size:18px;line-height:0;vertical-align:-1px}.reset{color:#8a4b3d;background:#fff}.confirm{margin-top:10px;padding:12px 16px;border-radius:12px;background:#fff4e9;border:1px solid #ead5bb;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px}.confirm[hidden]{display:none}.footnote{margin:12px 2px 0;color:var(--muted);font-size:12px}
+@media(max-width:600px){.topbar{height:55px;padding:0 15px;gap:10px}.top-label,.top-divider{display:none}main{padding:18px 10px}.intro{align-items:flex-start;flex-direction:column;gap:12px;margin-bottom:13px}.progress{width:100%;text-align:left;min-width:0}.track{margin-top:4px}.canvas-head,.canvas-foot{padding:9px 10px}.canvas-tag{display:none}.paper{padding:2px}#drawing{max-height:none}.controls{padding:13px 12px;gap:14px}.palette{gap:7px}.swatch{width:31px;height:31px}.canvas-foot{font-size:11px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.controls{margin:0 0 16px}.workspace{margin-top:0}.zoom{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px;font-weight:700}.zoom button{width:29px;height:29px;border:1px solid var(--line);background:#f8faf7;border-radius:8px;font-size:18px;line-height:1}.paper{display:block;overflow:auto}#drawing{margin:0 auto}.paper.zoomed #drawing{width:var(--zoom-width);max-height:none;min-width:var(--zoom-width)}
+@media(max-width:600px){.canvas-head{flex-wrap:wrap}.controls{margin-bottom:10px}.zoom{gap:5px}.zoom button{width:25px;height:25px}.scene{padding:7px 8px}}
+
+</style>
+  
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">K</span><span>КАРЕКС</span></div>
+    <span class="top-divider" aria-hidden="true"></span>
+    <span class="top-label">Игровая мастерская</span>
+    <span class="demo-badge"><span></span> Прототип</span>
+  </header>
+  <main>
+    <section class="intro">
+      <div><p class="eyebrow">ТВОРЧЕСКАЯ ИГРА</p><h1>Мастерская КАРЕКС</h1><p class="subtitle">Выбери цвет и нажми на любую область рисунка.</p></div>
+      <div class="progress" aria-live="polite"><span id="progress-text">0% раскрашено</span><div class="track"><div id="progress-bar"></div></div></div>
+    </section>
+    <section class="controls" aria-label="Инструменты раскраски">
+      <div class="palette-block"><div class="control-title">Палитра <span id="color-name">Бирюзовый</span></div><div id="palette" class="palette"></div></div>
+      <div class="actions"><button id="undo" class="action" disabled><span aria-hidden="true">↶</span> Назад</button><button id="redo" class="action" disabled><span aria-hidden="true">↷</span> Вперёд</button><button id="save" class="action">Скачать SVG</button><button id="reset" class="action reset">Очистить</button></div>
+    </section>
+    <div id="confirm-reset" class="confirm" hidden><span>Очистить текущий рисунок?</span><button id="reset-yes">Да, очистить</button><button id="reset-no">Отмена</button></div>
+    <section class="workspace" aria-label="Раскраска">
+      <div class="canvas-head"><div class="scene-tabs" aria-label="Выбор рисунка"><button class="scene active" data-scene="workshop" aria-pressed="true">Мастерская</button><button class="scene" data-scene="tools" aria-pressed="false">Инструменты</button></div><div class="zoom" aria-label="Масштаб"><button id="zoom-out" aria-label="Уменьшить">−</button><span id="zoom-level">100%</span><button id="zoom-in" aria-label="Увеличить">+</button></div></div>
+      <div class="paper" id="paper"><svg id="drawing" viewBox="0 0 960 560" role="group" aria-label="Рисунок для раскрашивания"></svg></div>
+      <div class="canvas-foot"><span id="hint">Нажми на область, чтобы её раскрасить</span><span id="region-count"></span></div>
+    </section>
+    <p class="footnote">Учебный прототип. Рисунки условные, без привязки к конкретным моделям.</p>
+  </main>
+<script>
+/* Original vector illustrations and local-only coloring controls. */
+(() => {
+  'use strict';
+  const colors = [
+    ['Бирюзовый', '#119b89'], ['Синий', '#3979d1'], ['Голубой', '#77c8eb'],
+    ['Жёлтый', '#f5c84b'], ['Оранжевый', '#f18a43'], ['Красный', '#e45d59'],
+    ['Розовый', '#e995b5'], ['Фиолетовый', '#8c74c7'], ['Зелёный', '#62ae70'],
+    ['Бежевый', '#e4bd91'], ['Серый', '#829298'], ['Белый', '#ffffff']
+  ];
+  const drawing = document.getElementById('drawing');
+  const palette = document.getElementById('palette');
+  const byId = id => document.getElementById(id);
+  let markup = '', nextRegion = 0, scene = 'workshop', selected = 0;
+  const states = { workshop: { fills: {}, undo: [], redo: [] }, tools: { fills: {}, undo: [], redo: [] } };
+  const state = () => states[scene];
+  const storageKey = 'karex-coloring-v1';
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey) || '{}');
+    for (const key of Object.keys(states)) {
+      for (const [id, color] of Object.entries(saved[key] || {})) {
+        if (/^r\d+$/.test(id) && colors.slice(0, -1).some(c => c[1] === color)) states[key].fills[id] = color;
+      }
+    }
+  } catch (_) { /* Хранилище может быть недоступно для локального файла. */ }
+  function saveProgress() {
+    try { localStorage.setItem(storageKey, JSON.stringify({ workshop: states.workshop.fills, tools: states.tools.fills })); }
+    catch (_) { /* Раскраска продолжает работать в текущей вкладке. */ }
+  }
+  function region(tag, attrs, name) {
+    const id = `r${++nextRegion}`;
+    markup += `<${tag} ${attrs} class="region" data-id="${id}" tabindex="0" role="button" aria-label="${name}"></${tag}>`;
+  }
+  const path = (d, name) => region('path', `d="${d}"`, name);
+  const rect = (x, y, w, h, r, name) => region('rect', `x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}"`, name);
+  const ellipse = (x, y, rx, ry, name) => region('ellipse', `cx="${x}" cy="${y}" rx="${rx}" ry="${ry}"`, name);
+  const line = d => { markup += `<path class="detail" d="${d}"></path>`; };
+  const label = (x, y, size, text, anchor = 'start') => { markup += `<text class="label" x="${x}" y="${y}" font-size="${size}" text-anchor="${anchor}">${text}</text>`; };
+  const group = transform => { markup += `<g transform="${transform}">`; };
+  const end = () => { markup += '</g>'; };
+
+  function bottle(x, y, s) {
+    group(`translate(${x} ${y}) scale(${s})`);
+    rect(10, 0, 16, 9, 2, 'Крышка флакона');
+    path('M12 9 L24 9 L24 17 Q34 22 34 31 L34 53 Q34 58 29 58 L7 58 Q2 58 2 53 L2 31 Q2 22 12 17 Z', 'Флакон');
+    rect(6, 31, 24, 15, 2, 'Этикетка');
+    line('M11 37 H25 M13 41 H22');
+    end();
+  }
+  function wheel(x, y, r) {
+    ellipse(x, y, r, r, 'Колесо');
+    ellipse(x, y, r * .43, r * .43, 'Ступица колеса');
+  }
+  function brush(x, y, s) {
+    group(`translate(${x} ${y}) scale(${s})`);
+    path('M31 27 L49 3 Q54 -2 59 2 Q63 6 59 12 L42 34 Z', 'Рукоятка щётки');
+    path('M5 30 Q9 24 16 25 L42 29 Q49 31 48 38 L45 45 L3 39 Z', 'Корпус щётки');
+    path('M3 39 L45 45 L42 57 L1 50 Z', 'Щетина');
+    line('M8 41 L6 51 M15 42 L13 53 M23 43 L21 54 M31 44 L29 55 M38 45 L37 56');
+    end();
+  }
+  function workshop() {
+    rect(1, 1, 958, 302, 1, 'Стена мастерской');
+    path('M1 303 H959 V559 H1 Z', 'Пол мастерской');
+    line('M1 279 H959 M1 295 H959 M1 373 H959 M1 469 H959 M145 303 L10 559 M350 303 L260 559 M560 303 L505 559 M745 303 L794 559 M880 303 L959 418');
+    // Wall sign and window
+    rect(36, 37, 205, 75, 9, 'Рамка вывески');
+    rect(43, 44, 191, 61, 5, 'Вывеска КАРЕКС');
+    label(138, 82, 29, 'КАРЕКС', 'middle');
+    rect(276, 27, 365, 151, 8, 'Рама окна');
+    rect(286, 37, 345, 131, 3, 'Стекло окна');
+    line('M400 37 V168 M407 37 V168 M516 37 V168 M523 37 V168 M286 121 H631');
+    line('M304 58 l18 -13 M312 70 l34 -25 M548 65 l23 -18 M559 72 l37 -28');
+    rect(270, 174, 378, 11, 3, 'Подоконник');
+    // Storage shelving
+    rect(686, 26, 242, 255, 4, 'Стеллаж');
+    rect(696, 36, 222, 235, 2, 'Задняя стенка стеллажа');
+    rect(689, 102, 236, 10, 2, 'Верхняя полка');
+    rect(689, 186, 236, 10, 2, 'Средняя полка');
+    rect(689, 264, 236, 10, 2, 'Нижняя полка');
+    bottle(708, 45, .92); bottle(756, 45, .92); bottle(805, 45, .92);
+    rect(858, 57, 44, 43, 4, 'Коробка'); line('M862 67 H898 M878 57 V67');
+    brush(712, 122, .8); brush(790, 123, .8);
+    rect(864, 139, 38, 43, 4, 'Контейнер');
+    rect(707, 213, 75, 48, 4, 'Ящик'); rect(798, 222, 92, 39, 4, 'Ящик');
+    line('M717 223 H772 M811 232 H877');
+    // Floor cleaning machine
+    path('M105 391 L77 323 Q73 310 85 306 L121 295 Q132 292 138 304 L157 351 L145 359 L126 310 L89 320 L117 386 Z', 'Ручка машины');
+    path('M68 420 Q72 388 103 379 L162 365 Q192 363 215 386 L233 416 L224 451 L88 457 Z', 'Корпус поломоечной машины');
+    path('M80 412 Q91 392 108 389 L163 378 Q184 377 200 389 L214 408 L153 421 Z', 'Верхняя панель машины');
+    path('M69 421 L153 425 L228 410 L225 446 L149 461 L76 451 Z', 'Боковая панель машины');
+    line('M94 430 L135 435 M94 436 L135 441 M159 428 L209 419');
+    label(165, 405, 13, 'REIN');
+    wheel(94, 453, 15); wheel(207, 449, 16);
+    path('M73 451 L146 463 L225 445 L232 457 L153 477 L66 463 Z', 'Основание машины');
+    // Technician: boots, trousers, body, face and hands
+    path('M304 333 L347 334 L348 395 L332 465 L301 463 L307 398 Z', 'Левая брючина');
+    path('M345 332 L384 333 L385 397 L399 464 L369 472 L346 404 L334 377 Z', 'Правая брючина');
+    line('M313 362 L318 395 L311 431 M369 370 L368 400 L380 440');
+    path('M300 456 L332 458 L331 476 Q323 486 301 487 L278 486 Q273 480 279 474 Z', 'Левый ботинок');
+    path('M368 460 L397 455 L405 476 Q410 484 399 487 L365 491 Q356 486 361 478 Z', 'Правый ботинок');
+    line('M280 480 Q300 484 329 477 M363 484 L400 480');
+    path('M306 217 Q287 220 276 238 L252 294 Q249 304 260 308 L273 310 L301 268 L316 249 Z', 'Левый рукав');
+    path('M369 218 Q389 218 399 236 L423 279 L405 292 L376 262 L362 244 Z', 'Правый рукав');
+    path('M307 216 Q329 207 352 210 Q376 212 387 227 L382 283 L388 342 Q344 358 300 341 L304 278 Z', 'Рубашка сотрудника');
+    path('M310 220 L320 218 L328 255 L358 256 L364 217 L375 220 L372 271 L382 337 Q344 350 302 336 L311 271 Z', 'Рабочий комбинезон');
+    rect(323, 270, 38, 29, 4, 'Карман комбинезона');
+    line('M327 276 H357 M310 315 Q343 325 378 316');
+    rect(328, 196, 25, 23, 6, 'Шея');
+    ellipse(302, 177, 7, 11, 'Ухо'); ellipse(367, 177, 7, 11, 'Ухо');
+    path('M303 152 Q307 130 334 129 Q364 128 369 151 L367 184 Q365 205 343 213 Q325 218 311 198 Q302 186 303 152 Z', 'Лицо');
+    path('M303 163 Q298 151 305 138 Q310 125 325 126 Q342 114 360 128 Q374 136 370 158 L361 166 L357 148 Q341 157 325 147 Q315 157 303 163 Z', 'Волосы');
+    line('M313 169 Q318 166 324 169 M344 168 Q350 165 355 169 M331 173 l-3 12 7 1 M324 193 Q336 201 347 191');
+    ellipse(319, 174, 2.5, 3.5, 'Левый глаз'); ellipse(349, 173, 2.5, 3.5, 'Правый глаз');
+    path('M255 299 L271 306 L287 292 Q293 286 299 289 L306 295 Q310 301 302 306 L293 309 L272 326 Q260 334 253 325 Q245 315 255 299 Z', 'Левая рука');
+    path('M408 289 L421 280 L434 296 L448 299 Q455 302 454 309 Q452 315 444 315 L429 313 Q421 312 417 306 Z', 'Правая рука');
+    line('M289 298 l9 5 M438 305 l9 3');
+    // Cleaning trolley
+    path('M545 365 L545 310 Q545 298 558 298 H579 L583 308 H559 Q555 308 555 314 L555 368 Z', 'Ручка тележки');
+    path('M554 414 L570 414 L575 474 L562 477 Z', 'Стойка тележки');
+    path('M776 409 L789 405 L794 469 L782 472 Z', 'Стойка тележки');
+    path('M555 439 L748 439 L791 423 L600 423 Z', 'Нижняя полка');
+    path('M555 439 L748 445 L791 423 L791 434 L748 457 L555 451 Z', 'Борт нижней полки');
+    wheel(575, 478, 14); wheel(750, 483, 15); wheel(786, 464, 11);
+    path('M548 356 L741 365 L793 343 L601 336 Z', 'Верхняя полка');
+    path('M548 356 L741 365 L793 343 L793 356 L742 380 L548 370 Z', 'Борт верхней полки');
+    path('M570 315 L646 317 L654 346 Q654 355 643 357 L583 352 Q574 351 573 342 Z', 'Ведро тележки');
+    path('M568 311 L646 313 L655 318 L576 320 Z', 'Обод ведра');
+    line('M579 325 Q610 355 645 325');
+    bottle(659, 295, .93); bottle(697, 303, .78);
+    path('M608 407 L654 403 L666 425 L618 431 Z', 'Салфетки на полке');
+    line('M614 415 L660 411 M617 422 L663 418');
+    brush(672, 395, .68);
+    label(655, 373, 11, 'TTS');
+    // Mop handle beside the trolley
+    path('M815 251 Q819 247 824 250 L844 421 L838 422 Z', 'Рукоятка швабры');
+    path('M816 414 L858 416 L869 430 L807 431 Z', 'Держатель мопа');
+    path('M807 430 L869 430 L878 441 Q847 451 800 442 Z', 'Моп');
+    line('M809 436 L812 444 M819 436 L822 446 M830 436 L832 447 M841 436 L844 447 M853 436 L856 445 M865 436 L868 443');
+  }
+
+  function tools() {
+    rect(1, 1, 958, 558, 1, 'Фон листа');
+    rect(35, 30, 890, 500, 19, 'Рамка стенда');
+    rect(48, 43, 864, 474, 13, 'Стенд инструментов');
+    // Separate display panels
+    rect(70, 77, 250, 409, 14, 'Панель мопа');
+    rect(355, 77, 250, 409, 14, 'Панель щёток');
+    rect(640, 77, 250, 409, 14, 'Панель тележки');
+    label(195, 109, 16, 'TTS', 'middle'); label(480, 109, 16, 'VIKAN', 'middle'); label(765, 109, 16, 'REIN', 'middle');
+    // Mop, handle and pad
+    path('M189 132 Q195 126 201 132 L201 390 L189 390 Z', 'Рукоятка мопа');
+    rect(186, 130, 18, 49, 7, 'Накладка рукоятки');
+    rect(180, 379, 36, 21, 5, 'Крепление мопа');
+    path('M114 402 L276 402 L291 421 L101 421 Z', 'Держатель мопа');
+    path('M101 421 H291 L296 438 Q199 451 96 438 Z', 'Насадка мопа');
+    line('M110 427 l4 12 M128 427 l4 14 M147 427 l3 15 M166 427 l2 16 M186 427 l2 16 M207 427 l1 16 M228 427 l-1 16 M249 427 l-2 14 M270 427 l-2 12');
+    // Brushes at a larger scale
+    brush(401, 140, 2.35); brush(395, 311, 2.6);
+    // Compact floor machine
+    group('translate(657 145) scale(.91)');
+    path('M63 231 L35 92 Q33 83 43 80 L91 68 Q101 65 107 77 L129 161 L117 166 L96 84 L48 96 L76 228 Z', 'Ручка машины');
+    path('M32 240 Q39 205 71 194 L143 177 Q177 175 195 201 L215 231 L204 274 L51 280 Z', 'Корпус машины');
+    path('M43 233 Q51 209 77 204 L142 190 Q168 190 185 207 L200 226 L117 243 Z', 'Панель машины');
+    path('M33 240 L117 247 L211 230 L205 269 L116 291 L39 278 Z', 'Боковая панель');
+    line('M52 250 L100 257 M52 257 L100 264'); label(120, 222, 18, 'REIN');
+    wheel(57, 279, 17); wheel(188, 274, 19);
+    path('M34 278 L116 293 L209 270 L216 285 L121 312 L29 293 Z', 'Основание машины');
+    end();
+  }
+
+  function renderScene() {
+    markup = ''; nextRegion = 0;
+    if (scene === 'workshop') workshop(); else tools();
+    drawing.innerHTML = markup;
+    drawing.querySelectorAll('.region').forEach(el => {
+      const fill = state().fills[el.dataset.id];
+      if (fill) el.style.fill = fill;
+    });
+    byId('confirm-reset').hidden = true;
+    update();
+  }
+  function update() {
+    saveProgress();
+    const total = drawing.querySelectorAll('.region').length;
+    const filled = Object.keys(state().fills).length;
+    const pct = total ? Math.round(100 * filled / total) : 0;
+    byId('progress-text').textContent = `${pct}% раскрашено`;
+    byId('progress-bar').style.width = `${pct}%`;
+    byId('region-count').textContent = `${filled} из ${total} областей`;
+    byId('undo').disabled = !state().undo.length;
+    byId('redo').disabled = !state().redo.length;
+    byId('reset').disabled = !filled;
+    byId('hint').textContent = pct === 100 ? 'Рисунок готов! Можно изменить любой цвет.' : 'Нажми на область, чтобы её раскрасить';
+  }
+  function applyFills() {
+    drawing.querySelectorAll('.region').forEach(el => { el.style.fill = state().fills[el.dataset.id] || ''; });
+    update();
+  }
+  function paint(el) {
+    const id = el.dataset.id, color = colors[selected][1], s = state();
+    if (s.fills[id] === color || (color === '#ffffff' && !s.fills[id])) return;
+    s.undo.push({ ...s.fills }); s.redo = [];
+    if (color === '#ffffff') delete s.fills[id]; else s.fills[id] = color;
+    byId('confirm-reset').hidden = true;
+    applyFills();
+  }
+  function selectColor(index) {
+    selected = index;
+    byId('color-name').textContent = colors[index][0];
+    palette.querySelectorAll('button').forEach((b, i) => {
+      b.classList.toggle('selected', i === index); b.setAttribute('aria-pressed', String(i === index));
+    });
+  }
+  colors.forEach(([name, value], i) => {
+    const button = document.createElement('button');
+    button.type = 'button'; button.className = 'swatch'; button.style.setProperty('--color', value);
+    if (i === 3 || i === 9 || i === 11 || i === 2) button.style.setProperty('--check', '#18312f');
+    button.setAttribute('aria-label', name); button.title = name;
+    button.addEventListener('click', () => selectColor(i)); palette.appendChild(button);
+  });
+  drawing.addEventListener('click', e => { const el = e.target.closest('.region'); if (el) paint(el); });
+  drawing.addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('region')) { e.preventDefault(); paint(e.target); }
+  });
+  document.querySelectorAll('.scene').forEach(button => button.addEventListener('click', () => {
+    scene = button.dataset.scene;
+    document.querySelectorAll('.scene').forEach(b => {
+      b.classList.toggle('active', b === button); b.setAttribute('aria-pressed', String(b === button));
+    });
+    renderScene();
+  }));
+  function undo() {
+    const s = state(); if (!s.undo.length) return;
+    s.redo.push({ ...s.fills }); s.fills = s.undo.pop(); byId('confirm-reset').hidden = true; applyFills();
+  }
+  function redo() {
+    const s = state(); if (!s.redo.length) return;
+    s.undo.push({ ...s.fills }); s.fills = s.redo.pop(); byId('confirm-reset').hidden = true; applyFills();
+  }
+  byId('undo').addEventListener('click', undo); byId('redo').addEventListener('click', redo);
+  let zoom = 0;
+  function setZoom(level) {
+    zoom = Math.max(0, Math.min(2, level));
+    const paper = byId('paper');
+    paper.classList.toggle('zoomed', zoom > 0);
+    paper.style.setProperty('--zoom-width', `${100 + zoom * 50}%`);
+    byId('zoom-level').textContent = `${100 + zoom * 50}%`;
+    byId('zoom-out').disabled = zoom === 0; byId('zoom-in').disabled = zoom === 2;
+  }
+  byId('zoom-out').addEventListener('click', () => setZoom(zoom - 1));
+  byId('zoom-in').addEventListener('click', () => setZoom(zoom + 1));
+  byId('reset').addEventListener('click', () => { byId('confirm-reset').hidden = false; byId('reset-yes').focus(); });
+  byId('reset-no').addEventListener('click', () => { byId('confirm-reset').hidden = true; byId('reset').focus(); });
+  byId('reset-yes').addEventListener('click', () => {
+    const s = state(); s.undo.push({ ...s.fills }); s.fills = {}; s.redo = [];
+    byId('confirm-reset').hidden = true; applyFills();
+  });
+  byId('save').addEventListener('click', () => {
+    const copy = drawing.cloneNode(true);
+    copy.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+    copy.setAttribute('width', '960'); copy.setAttribute('height', '560');
+    copy.querySelectorAll('.region').forEach(el => {
+      el.setAttribute('fill', el.style.fill || '#ffffff');
+      el.setAttribute('stroke', '#304642'); el.setAttribute('stroke-width', '2.5');
+      el.setAttribute('stroke-linejoin', 'round'); el.setAttribute('stroke-linecap', 'round');
+      el.removeAttribute('style'); el.removeAttribute('tabindex'); el.removeAttribute('role');
+    });
+    copy.querySelectorAll('.detail').forEach(el => {
+      el.setAttribute('fill', 'none'); el.setAttribute('stroke', '#304642');
+      el.setAttribute('stroke-width', '2'); el.setAttribute('stroke-linecap', 'round'); el.setAttribute('stroke-linejoin', 'round');
+    });
+    copy.querySelectorAll('.label').forEach(el => {
+      el.setAttribute('fill', '#304642'); el.setAttribute('font-family', 'Arial, sans-serif');
+      el.setAttribute('font-weight', '800'); el.setAttribute('letter-spacing', '.05em');
+    });
+    const blob = new Blob([new XMLSerializer().serializeToString(copy)], { type: 'image/svg+xml;charset=utf-8' });
+    const url = URL.createObjectURL(blob), link = document.createElement('a');
+    link.href = url; link.download = `karex-${scene}.svg`; document.body.appendChild(link); link.click(); link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+  document.addEventListener('keydown', e => {
+    if (!(e.ctrlKey || e.metaKey) || e.altKey) return;
+    if (e.key.toLowerCase() === 'z') { e.preventDefault(); if (e.shiftKey) redo(); else undo(); }
+    else if (e.key.toLowerCase() === 'y') { e.preventDefault(); redo(); }
+  });
+  selectColor(0); setZoom(0); renderScene();
+})();
+
+</script>
+</body>
+</html>
