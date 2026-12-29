@@ -65,9 +65,12 @@ main{max-width:1168px;margin:auto;padding:28px 24px 22px}.intro{display:flex;ali
   let markup = '', nextRegion = 0, scene = 'workshop', selected = 0;
   const states = { workshop: { fills: {}, undo: [], redo: [] }, tools: { fills: {}, undo: [], redo: [] } };
   const state = () => states[scene];
-  const storageKey = 'karex-coloring-v1';
+  const storageKey = 'karex-coloring-v2';
   try {
-    const saved = JSON.parse(localStorage.getItem(storageKey) || '{}');
+    const current = localStorage.getItem(storageKey);
+    const legacy = current ? null : JSON.parse(localStorage.getItem('karex-coloring-v1') || '{}');
+    // На первом листе изменились области. Второй лист сохранил прежние номера.
+    const saved = current ? JSON.parse(current) : { tools: legacy.tools };
     for (const key of Object.keys(states)) {
       for (const [id, color] of Object.entries(saved[key] || {})) {
         if (/^r\d+$/.test(id) && colors.slice(0, -1).some(c => c[1] === color)) states[key].fills[id] = color;
@@ -151,8 +154,11 @@ main{max-width:1168px;margin:auto;padding:28px 24px 22px}.intro{display:flex;ali
     path('M300 456 L332 458 L331 476 Q323 486 301 487 L278 486 Q273 480 279 474 Z', 'Левый ботинок');
     path('M368 460 L397 455 L405 476 Q410 484 399 487 L365 491 Q356 486 361 478 Z', 'Правый ботинок');
     line('M280 480 Q300 484 329 477 M363 484 L400 480');
-    path('M306 217 Q287 220 276 238 L252 294 Q249 304 260 308 L273 310 L301 268 L316 249 Z', 'Левый рукав');
-    path('M369 218 Q389 218 399 236 L423 279 L405 292 L376 262 L362 244 Z', 'Правый рукав');
+    path('M265 269 L283 278 L270 306 L267 316 Q273 321 273 330 L271 338 Q269 342 266 340 L264 332 L263 343 Q260 347 257 343 L254 335 Q252 341 249 337 L247 327 Q246 320 250 311 Z', 'Левая рука');
+    path('M394 272 L410 265 L421 308 Q425 315 425 322 L425 334 Q424 339 420 337 L417 329 L417 340 Q414 344 411 340 L407 331 Q405 336 402 333 L402 323 Q402 318 407 313 Z', 'Правая рука');
+    path('M306 217 Q287 220 276 238 L261 272 L282 284 L301 258 L316 249 Z', 'Левый рукав');
+    path('M369 218 Q389 218 399 236 L412 268 L392 280 L376 256 L362 244 Z', 'Правый рукав');
+    line('M254 322 Q259 325 260 332 M415 319 Q411 322 412 329');
     path('M307 216 Q329 207 352 210 Q376 212 387 227 L382 283 L388 342 Q344 358 300 341 L304 278 Z', 'Рубашка сотрудника');
     path('M310 220 L320 218 L328 255 L358 256 L364 217 L375 220 L372 271 L382 337 Q344 350 302 336 L311 271 Z', 'Рабочий комбинезон');
     rect(323, 270, 38, 29, 4, 'Карман комбинезона');
@@ -163,13 +169,12 @@ main{max-width:1168px;margin:auto;padding:28px 24px 22px}.intro{display:flex;ali
     path('M303 163 Q298 151 305 138 Q310 125 325 126 Q342 114 360 128 Q374 136 370 158 L361 166 L357 148 Q341 157 325 147 Q315 157 303 163 Z', 'Волосы');
     line('M313 169 Q318 166 324 169 M344 168 Q350 165 355 169 M331 173 l-3 12 7 1 M324 193 Q336 201 347 191');
     ellipse(319, 174, 2.5, 3.5, 'Левый глаз'); ellipse(349, 173, 2.5, 3.5, 'Правый глаз');
-    path('M255 299 L271 306 L287 292 Q293 286 299 289 L306 295 Q310 301 302 306 L293 309 L272 326 Q260 334 253 325 Q245 315 255 299 Z', 'Левая рука');
-    path('M408 289 L421 280 L434 296 L448 299 Q455 302 454 309 Q452 315 444 315 L429 313 Q421 312 417 306 Z', 'Правая рука');
-    line('M289 298 l9 5 M438 305 l9 3');
     // Cleaning trolley
     path('M545 365 L545 310 Q545 298 558 298 H579 L583 308 H559 Q555 308 555 314 L555 368 Z', 'Ручка тележки');
-    path('M554 414 L570 414 L575 474 L562 477 Z', 'Стойка тележки');
-    path('M776 409 L789 405 L794 469 L782 472 Z', 'Стойка тележки');
+    path('M595 339 L607 339 L611 427 L599 429 Z', 'Задняя левая стойка тележки');
+    path('M554 364 L568 365 L575 474 L562 477 Z', 'Передняя левая стойка тележки');
+    path('M735 373 L748 369 L756 480 L743 482 Z', 'Передняя правая стойка тележки');
+    path('M776 351 L789 347 L794 469 L782 472 Z', 'Задняя правая стойка тележки');
     path('M555 439 L748 439 L791 423 L600 423 Z', 'Нижняя полка');
     path('M555 439 L748 445 L791 423 L791 434 L748 457 L555 451 Z', 'Борт нижней полки');
     wheel(575, 478, 14); wheel(750, 483, 15); wheel(786, 464, 11);
